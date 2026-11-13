@@ -440,85 +440,107 @@
             </article>
             <article class="project-card project-small reveal">
               <div
-                class="project-art"
+                class="project-art recortes-art"
                 role="img"
-                aria-label="Ilustração conceitual do projeto, com dados fictícios"
-                style="background: #eacfc0; color: #764d39"
+                aria-label="Ilustração inspirada no modelo Arcos do recortes., com três paisagens estilizadas em molduras arqueadas"
               >
                 <span class="art-disclaimer mono"
-                  >Ilustração · dados fictícios</span
-                ><span class="art-label mono">02 / APLICAÇÃO WEB</span>
-                <div class="finance-window">
-                  <div class="flex justify-between items-center">
-                    <span style="font-size: 12px; font-weight: 800"
-                      >project<span style="color: #a24f35">finance.</span></span
-                    ><span class="mono" style="font-size: 9px; color: #596d5e"
-                      >● overview</span
-                    >
+                  >Ilustração · modelo Arcos</span
+                >
+                <span class="art-label mono">02 / APLICAÇÃO WEB</span>
+                <div class="recortes-window" aria-hidden="true">
+                  <div class="recortes-window-header">
+                    <span>recortes<span>.</span></span>
+                    <span class="mono">MODELO ARCOS</span>
                   </div>
-                  <div class="mt-6 mono" style="font-size: 9px; color: #596d5e">
-                    SALDO TOTAL / DEMO
-                  </div>
-                  <div class="text-[30px] font-bold tracking-[-.06em] mt-1">
-                    R$ 12.840<span style="font-size: 14px; color: #596d5e"
-                      >,00</span
-                    >
-                  </div>
-                  <div class="finance-bars">
-                    <div style="height: 32%"></div>
-                    <div style="height: 53%"></div>
-                    <div style="height: 45%"></div>
-                    <div style="height: 69%"></div>
-                    <div style="height: 46%"></div>
-                    <div style="height: 84%"></div>
-                    <div style="height: 74%"></div>
-                    <div style="height: 96%"></div>
-                  </div>
-                  <div
-                    class="flex justify-between mono mt-3"
-                    style="color: #596d5e; font-size: 8px"
+                  <svg
+                    class="recortes-composition"
+                    viewBox="0 0 280 116"
+                    focusable="false"
                   >
-                    <span>JAN</span><span>FEV</span><span>MAR</span
-                    ><span>ABR</span><span>MAI</span><span>JUN</span
-                    ><span>JUL</span><span>AGO</span>
-                  </div>
+                    <defs>
+                      <clipPath id="recortes-arches">
+                        <path
+                          d="M18 99V60a34 34 0 0 1 68 0v39zM106 99V46a34 34 0 0 1 68 0v53zM194 99V60a34 34 0 0 1 68 0v39z"
+                        />
+                      </clipPath>
+                    </defs>
+                    <rect width="280" height="116" fill="#eee4d1" />
+                    <g clip-path="url(#recortes-arches)">
+                      <path fill="#c8d3c2" d="M0 0h92v116H0z" />
+                      <path fill="#e8bb97" d="M92 0h92v116H92z" />
+                      <path fill="#d7bb92" d="M184 0h96v116h-96z" />
+                      <circle cx="57" cy="54" r="10" fill="#f4e3aa" />
+                      <circle cx="142" cy="40" r="13" fill="#f8dfad" />
+                      <circle cx="235" cy="55" r="11" fill="#f3dd9f" />
+                      <path
+                        fill="#6b886e"
+                        d="M0 79l27-19 18 11 17-7 30 21v31H0z"
+                      />
+                      <path fill="#395b4b" d="M0 99l38-21 24 8 30-11v41H0z" />
+                      <path
+                        fill="#bc7458"
+                        d="M92 78l27-18 23 12 17-19 25 28v35H92z"
+                      />
+                      <path
+                        fill="#8c5142"
+                        d="M92 102l33-21 22 10 37-17v42H92z"
+                      />
+                      <path
+                        fill="#929664"
+                        d="M184 91l29-27 19 13 16-10 32 11v38h-96z"
+                      />
+                      <path
+                        fill="#566a4b"
+                        d="M184 101l35-17 26 9 35-14v37h-96z"
+                      />
+                    </g>
+                  </svg>
                 </div>
               </div>
               <div class="card-body">
                 <div class="project-title-row">
                   <div>
                     <p class="section-kicker mono mb-3" style="font-size: 10px">
-                      FULLSTACK / PROJETO PESSOAL
+                      FRONTEND / PROJETO PESSOAL
                     </p>
-                    <h3 class="project-title">Project Finance</h3>
+                    <h3 class="project-title">recortes.</h3>
                   </div>
                   <a
                     class="card-arrow"
-                    href="https://github.com/gafanhotoalexandre/finances"
+                    href="https://recortes.alemartins.dev.br/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Ver o código de Project Finance no GitHub"
+                    aria-label="Abrir a aplicação recortes."
                     >↗</a
                   >
                 </div>
                 <p class="project-desc mt-3 mb-5">
-                  Aplicação de fluxo de caixa pessoal, com dashboard mensal,
-                  convites por workspace e reservas financeiras. Feita com
-                  React, Supabase e Zustand.
+                  Editor de colagens de fotos no navegador. Você escolhe um
+                  modelo, ajusta o enquadramento e baixa o resultado em PNG,
+                  JPEG ou PDF. As fotos são processadas no próprio dispositivo.
                 </p>
                 <div class="flex flex-wrap gap-2">
-                  <span class="tech-pill">React</span
-                  ><span class="tech-pill">Supabase</span
-                  ><span class="tech-pill">Zustand</span>
+                  <span class="tech-pill">React</span>
+                  <span class="tech-pill">TypeScript</span>
+                  <span class="tech-pill">Canvas 2D</span>
                 </div>
                 <p class="project-context">
-                  <strong>Na implementação:</strong> autenticação e dados no
-                  Supabase, com regras de acesso por workspace no banco.
+                  <strong>Na implementação:</strong> o mesmo motor desenha
+                  prévias, miniaturas e arquivos exportados. Quando há suporte,
+                  a exportação roda em um Web Worker.
                 </p>
                 <div class="project-links">
                   <a
-                    href="https://github.com/gafanhotoalexandre/finances"
-                    aria-label="Ver o código de Project Finance no GitHub"
+                    href="https://recortes.alemartins.dev.br/"
+                    aria-label="Abrir a aplicação recortes."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Aplicação <span aria-hidden="true">↗</span></a
+                  >
+                  <a
+                    href="https://github.com/gafanhotoalexandre/recortes"
+                    aria-label="Ver o código de recortes. no GitHub"
                     target="_blank"
                     rel="noopener noreferrer"
                     >Ver código <span aria-hidden="true">↗</span></a

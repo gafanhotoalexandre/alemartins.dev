@@ -315,23 +315,6 @@ a:focus-visible {
 .code-soft {
   color: #94a99d;
 }
-.finance-bars {
-  display: flex;
-  align-items: end;
-  gap: 9px;
-  height: 78px;
-  padding: 14px 0 0;
-  border-bottom: 1px solid #d4d8c9;
-}
-.finance-bars div {
-  flex: 1;
-  background: #d48461;
-  opacity: 0.87;
-  border-radius: 3px 3px 0 0;
-}
-.finance-bars div:nth-child(2n) {
-  background: #8eaa8d;
-}
 .tech-pill {
   font:
     10px "DM Mono",
@@ -815,7 +798,11 @@ section[id] {
   background: #dcebdd;
   color: #28563e;
 }
-.finance-window {
+.recortes-art {
+  background: #eacfc0;
+  color: #764d39;
+}
+.recortes-window {
   width: 85%;
   max-width: 365px;
   position: absolute;
@@ -826,7 +813,30 @@ section[id] {
   box-shadow: 12px 13px 0 #b78166;
   transform: rotate(5deg);
   color: #293e35;
-  padding: 17px;
+  padding: 12px;
+}
+.recortes-window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.recortes-window-header > span:first-child span {
+  color: #a24f35;
+}
+.recortes-window-header .mono {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.recortes-composition {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .technology-list {
@@ -1152,7 +1162,7 @@ section[id] {
   .card-body {
     padding: 22px;
   }
-  .finance-window {
+  .recortes-window {
     max-width: 270px;
   }
 }

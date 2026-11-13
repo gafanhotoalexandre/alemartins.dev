@@ -86,3 +86,9 @@ O favicon anterior usava Georgia em negrito. Agora contém curvas dos glifos de 
 - Inspecionadas visualmente as capturas do cartão em 1440 e 320 px e a renderização do SVG. Conferidos os destinos dos links e a ausência de RecoveryFit no HTML publicado. As dez combinações de tema/largura também verificaram recursos e layout.
 - A aplicação pública retornou HTTP 200. Conferência limitada com o exemplo fictício: cinco diferenças estruturais, sete ao comparar conteúdo e abertura do detalhe de `/ativo`. Não foram executadas as suítes do repositório Paralelo nem auditados todos os fluxos. Nenhum dado privado foi usado.
 - Lighthouse não foi repetido; as notas de 12/10 acima são históricas. Não houve deploy do portfólio, criação de repositório ou alteração de DNS.
+
+## recortes. — 13/11/2026
+
+O recortes. substituiu Project Finance no segundo cartão. O registro de Project Finance acima é histórico. A ilustração vetorial foi feita para o portfólio, inspirada nas três molduras do modelo Arcos.
+
+O texto foi conferido no repositório local do [recortes.](https://github.com/gafanhotoalexandre/recortes), na revisão `46524ae`: README, dependências, modelo Arcos, renderização Canvas 2D e módulos de exportação. O cartão apresenta edição de colagens, processamento de fotos no navegador, exportação PNG/JPEG/PDF e uso de Web Worker quando suportado. A [aplicação publicada](https://recortes.alemartins.dev.br/) e o repositório retornaram HTTP 200; essa checagem de links não equivale a testar todos os fluxos do editor.
