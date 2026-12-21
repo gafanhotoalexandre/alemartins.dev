@@ -1,0 +1,391 @@
+/* Um selo com duas faces. A face visível anuncia o destino. */
+html body header #theme {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  height: 44px;
+  gap: 0;
+}
+#theme svg {
+  display: block;
+  transition: transform 0.18s;
+}
+#theme .now,
+.retro #theme .past {
+  display: none;
+}
+.retro #theme .now {
+  display: inline;
+}
+#theme:focus-visible {
+  outline: 2px solid #ff783d;
+}
+@media (max-width: 620px) {
+  #theme svg {
+    width: 88px;
+    height: 31px;
+  }
+  .retro header {
+    padding-block: 4px 10px;
+    row-gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #theme:is(:hover, :focus-visible) svg {
+    transform: rotate(-3deg) scale(1.06);
+  }
+  #theme:active svg {
+    transform: scale(0.95);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+/* Marca e selo. A esfera é a peça comum entre as duas composições. */
+header .signature {
+  /* O botão do planeta só fica disponível após iniciar o módulo. */
+  min-height: 44px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+#theme svg {
+  width: 100px;
+  height: auto;
+}
+#theme .satellite,
+.retro .brand .planet {
+  margin-right: 15px;
+  display: block;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: radial-gradient(
+    circle at 31% 22%,
+    white 1%,
+    #72faff 15%,
+    #0289fe 42%,
+    #071359 68%,
+    #008ce0 85%
+  );
+  border-radius: 50%;
+  view-transition-name: orb;
+  box-shadow: 0 0 9px #59cfff;
+}
+#theme .satellite {
+  position: absolute;
+  z-index: 1;
+  aspect-ratio: 1;
+  margin: 0;
+}
+.retro #theme .satellite {
+  display: none;
+}
+.retro .planet:after {
+  content: "";
+  position: absolute;
+  inset: 31% -27%;
+  border: 2px solid #dbfd50;
+  border-top-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-26deg);
+  box-shadow: 0 1px #649420;
+}
+::view-transition-group(orb) {
+  animation-duration: 0.52s;
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.2, 1);
+}
+::view-transition-old(orb),
+::view-transition-new(orb) {
+  mix-blend-mode: normal;
+}
+.retro header:before {
+  background: linear-gradient(
+    130deg,
+    #031539,
+    #0865c9 271px,
+    #8cfaff 277px,
+    #044597 280px,
+    #002d74 288px,
+    transparent 289px
+  );
+}
+.retro .signature {
+  gap: 72px;
+}
+@media (max-width: 900px) {
+  .retro .signature {
+    gap: 56px;
+  }
+}
+@media (max-width: 720px) {
+  header,
+  .retro header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  header .signature,
+  .retro header .signature,
+  header .contacts {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  header .contacts {
+    font-size: 14px;
+  }
+  .retro header:before {
+    background: linear-gradient(105deg, #031749, #0371cf 70%, #003788);
+    inset: 4px 4px auto;
+    height: 45px;
+    border-radius: 12px 12px 5px 5px;
+  }
+  .retro header {
+    padding: 5px 12px 10px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+  .retro .brand {
+    font-size: 20px;
+  }
+  .retro .brand .planet {
+    width: 23px;
+    height: 23px;
+    margin-right: 9px;
+  }
+  .signature #theme svg {
+    width: 88px;
+  }
+  .legend {
+    font-size: 11px;
+  }
+  .choose select {
+    font-size: 14px;
+    padding: 9px;
+  }
+}
+@media (max-width: 360px) {
+  .retro .brand {
+    font-size: 17px;
+  }
+  .signature #theme svg {
+    width: 79px;
+  }
+  .retro .brand .planet {
+    width: 20px;
+    height: 20px;
+  }
+}
+html.retro body header .signature #theme {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+/* A esfera integra a assinatura e conserva um alvo de 44px. */
+html:not(.retro) header .signature {
+  gap: 3px;
+  justify-content: flex-start;
+}
+html:not(.retro) #theme {
+  width: 44px;
+  flex: 0 0 44px;
+}
+html:not(.retro) #theme svg,
+.retro #theme .hint {
+  display: none;
+}
+html:not(.retro) #theme .satellite {
+  width: 21px;
+  height: 21px;
+  left: 11.5px;
+  top: 11.5px;
+}
+#theme .hint {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  white-space: nowrap;
+  padding-left: 6px;
+  font:
+    normal 14px Space,
+    Arial,
+    sans-serif;
+  color: var(--lav);
+  opacity: 0;
+  pointer-events: none;
+}
+#theme:not(.quiet):focus-visible .hint {
+  opacity: 1;
+}
+@media (hover: hover) {
+  #theme:not(.quiet):hover .hint {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #theme .hint {
+    translate: -5px 0;
+    transition:
+      opacity 0.17s,
+      translate 0.17s;
+  }
+  #theme:not(.quiet):is(:hover, :focus-visible) .hint {
+    translate: 0 0;
+  }
+  #theme .satellite {
+    transition: transform 0.22s;
+  }
+}
+@media (hover: none), (max-width: 720px) {
+  html:not(.retro) header .signature #theme {
+    width: auto;
+    flex: 0 0 auto;
+    padding-left: 44px;
+  }
+  #theme .hint {
+    position: static;
+    opacity: 1;
+    translate: none;
+    font-size: 12px;
+    padding-left: 0;
+  }
+}
+@media (max-width: 355px) {
+  #theme .hint {
+    font-size: 11px;
+  }
+  html:not(.retro) .brand {
+    font-size: 16px;
+  }
+}
+#edition {
+  font:
+    700 15px Space,
+    Arial,
+    sans-serif;
+  background: var(--lav);
+  color: var(--ink);
+  padding: 10px 16px;
+}
+.retro #edition {
+  background: var(--silver);
+  color: #102849;
+  border-radius: 6px;
+}
+
+/* A malha acompanha o mesmo planeta entre as duas assinaturas. */
+html:not(.retro) #theme .satellite {
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+#theme .satellite:after {
+  content: none;
+}
+html:not(.retro) #theme .satellite svg.mesh {
+  position: absolute;
+  display: block;
+  width: 36px;
+  height: 36px;
+  left: -7.5px;
+  top: -7.5px;
+  transform: none;
+  pointer-events: none;
+}
+.mesh .arc {
+  stroke: #ff7849;
+}
+.mesh .glaze {
+  opacity: 0;
+}
+#theme:not(.quiet):focus-visible .glaze {
+  opacity: 0.78;
+}
+@media (hover: hover) {
+  #theme:not(.quiet):hover .glaze {
+    opacity: 0.78;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #theme:is(:hover, :focus-visible) .satellite,
+  .signature:has(#theme:is(:hover, :focus-visible)) .planet {
+    transform: none;
+  }
+  .mesh .glaze,
+  .mesh .longitudes,
+  .mesh .arc,
+  .mesh > g {
+    transition:
+      opacity 0.28s,
+      transform 0.34s,
+      stroke 0.28s;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  #theme:not(.quiet):is(:hover, :focus-visible) .mesh > g {
+    transform: rotate(-15deg);
+  }
+  #theme:not(.quiet):is(:hover, :focus-visible) .longitudes {
+    opacity: 0.7;
+    transform: scaleX(0.86);
+  }
+  #theme:not(.quiet):is(:hover, :focus-visible) .arc {
+    stroke: #ffc380;
+  }
+  ::view-transition-old(orb) {
+    animation: orbOut 0.52s both;
+  }
+  ::view-transition-new(orb) {
+    animation: orbIn 0.52s both;
+  }
+  @keyframes orbOut {
+    0%,
+    32% {
+      opacity: 1;
+      clip-path: inset(-100%);
+    }
+    75%,
+    100% {
+      opacity: 0;
+      clip-path: inset(-100% -100% -100% 150%);
+    }
+  }
+  @keyframes orbIn {
+    0%,
+    4% {
+      opacity: 0;
+      clip-path: inset(-100% 150% -100% -100%);
+    }
+    54%,
+    100% {
+      opacity: 1;
+      clip-path: inset(-100%);
+    }
+  }
+  html:not(.retro)::view-transition-old(orb) {
+    animation-name: orbIn;
+    animation-direction: reverse;
+  }
+  html:not(.retro)::view-transition-new(orb) {
+    animation-name: orbOut;
+    animation-direction: reverse;
+  }
+}
