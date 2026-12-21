@@ -1,731 +1,665 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alexandre Martins — Desenvolvedor C#/.NET e Angular</title>
+    <meta
+      name="description"
+      content="Desenvolvedor C#/.NET em Juazeiro do Norte, Ceará. Trabalho com APIs e Angular em sistemas jurídicos. Conheça meus projetos e experimente as demonstrações."
+    />
+    <meta name="theme-color" content="#141419" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://alemartins.dev.br/" />
     <link
       rel="preload"
-      href="/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2"
+      href="/assets/fonts/space-700.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2"
+      href="/assets/fonts/space-400.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link rel="stylesheet" href="/src/styles.css" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://alemartins.dev.br/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f3f0e8" />
-    <meta
-      name="description"
-      content="Alexandre Martins — desenvolvedor de software com foco em C#/.NET, backend, APIs e sistemas web. Conheça meus projetos e minha experiência."
-    />
-    <title>Alexandre Martins - Desenvolvedor de software</title>
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alexandre Martins" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://alemartins.dev.br/" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       property="og:title"
-      content="Alexandre Martins — Desenvolvedor de software"
+      content="Alexandre Martins — Desenvolvedor C#/.NET e Angular"
+    />
+    <meta
+      name="twitter:title"
+      content="Alexandre Martins — Desenvolvedor C#/.NET e Angular"
     />
     <meta
       property="og:description"
-      content="Backend, APIs e sistemas web em C#/.NET. Projetos, experiência e um pouco sobre mim."
-    />
-    <meta property="og:url" content="https://alemartins.dev.br/" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Alexandre Martins" />
-    <meta
-      property="og:image"
-      content="https://alemartins.dev.br/social-card.png"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Alexandre Martins — Backend, APIs e sistemas web."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Alexandre Martins — Desenvolvedor de software"
+      content="Desenvolvedor C#/.NET em Juazeiro do Norte, Ceará. Trabalho com APIs e Angular em sistemas jurídicos. Conheça meus projetos e experimente as demonstrações."
     />
     <meta
       name="twitter:description"
-      content="Backend, APIs e sistemas web em C#/.NET. Projetos, experiência e um pouco sobre mim."
+      content="Desenvolvedor C#/.NET em Juazeiro do Norte, Ceará. Trabalho com APIs e Angular em sistemas jurídicos. Conheça meus projetos e experimente as demonstrações."
+    />
+    <meta
+      property="og:image"
+      content="https://alemartins.dev.br/social-card.png"
     />
     <meta
       name="twitter:image"
       content="https://alemartins.dev.br/social-card.png"
     />
     <meta
+      property="og:image:alt"
+      content="Índice de projetos de Alexandre Martins, desenvolvedor C#/.NET e Angular."
+    />
+    <meta
       name="twitter:image:alt"
-      content="Alexandre Martins — Backend, APIs e sistemas web."
+      content="Índice de projetos de Alexandre Martins, desenvolvedor C#/.NET e Angular."
     />
     <script>
-      // Apply the saved preference before painting the page.
-      (() => {
-        document.documentElement.classList.add("js-enabled");
-        let theme;
-        try {
-          theme = localStorage.getItem("am-theme");
-        } catch (_) {}
-        if (theme !== "light" && theme !== "dark")
-          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-        document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content =
-          theme === "dark" ? "#141e1b" : "#f3f0e8";
-      })();
+      try {
+        const edition = new URLSearchParams(location.search).get("edicao");
+        if (
+          edition === "2003" ||
+          (edition !== "hoje" &&
+            localStorage.getItem("indice-orbita") === "retro")
+        )
+          document.documentElement.classList.add("retro");
+      } catch {
+        /* A edição padrão funciona sem armazenamento. */
+      }
     </script>
   </head>
-  <body class="grain">
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <div class="container-custom header-inner">
-        <a
-          href="#inicio"
-          class="header-brand"
-          aria-label="Alexandre Martins, voltar ao início"
+  <body>
+    <a class="skip" tabindex="0" href="#conteudo">Pular para o conteúdo</a>
+    <header>
+      <div class="signature">
+        <a href="#duble" class="brand"
+          ><b class="planet" aria-hidden="true"></b
+          >ale<span>/</span>martins.dev</a
+        ><button
+          id="theme"
+          hidden
+          type="button"
+          aria-label="E se fosse 2003? Abrir a edição retrô"
         >
-          <span class="brand-mark" aria-hidden="true"
-            >a<span style="color: var(--accent)">.</span></span
-          >
-          <span
-            ><strong class="block text-sm tracking-tight"
-              >alexandre martins</strong
-            ><small class="brand-subtitle mono muted"
-              >DESENVOLVEDOR DE SOFTWARE</small
-            ></span
-          >
-        </a>
-        <nav class="desktop-nav" aria-label="Navegação principal">
-          <a class="nav-link" href="#sobre">Sobre</a
-          ><a class="nav-link" href="#experiencia">Experiência</a
-          ><a class="nav-link" href="#projetos">Projetos</a
-          ><a class="nav-link" href="#stack">Tecnologias</a
-          ><a class="nav-link" href="#contato">Contato</a>
-        </nav>
-        <div class="header-actions">
-          <button
-            id="themeBtn"
-            hidden
-            class="icon-button"
-            type="button"
-            aria-label="Ativar tema escuro"
-            title="Alternar tema"
-            aria-pressed="false"
-          >
-            <svg
-              id="themeIcon"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
+          <b aria-hidden="true" class="satellite"
+            ><svg
+              class="mesh"
+              viewBox="-18 -18 36 36"
               fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
               aria-hidden="true"
             >
-              <path d="M20.1 15.1A8 8 0 0 1 8.9 3.9a8.2 8.2 0 1 0 11.2 11.2Z" />
-            </svg>
-          </button>
-          <button
-            id="menuBtn"
-            hidden
-            class="icon-button"
-            type="button"
-            aria-label="Abrir menu"
-            aria-expanded="false"
-            aria-controls="mobileNav"
-          >
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              aria-hidden="true"
-            >
-              <path d="M3 7h18M3 12h18M3 17h18" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <nav
-        id="mobileNav"
-        class="mobile-menu mono"
-        aria-label="Navegação móvel"
-        hidden
-      >
-        <a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a
-        ><a href="#projetos">Projetos</a><a href="#stack">Tecnologias</a
-        ><a href="#contato">Contato</a>
-      </nav>
-    </header>
-    <main id="conteudo" tabindex="-1">
-      <section id="inicio" class="hero" aria-labelledby="hero-title">
-        <div class="container-custom hero-layout">
-          <div>
-            <h1 id="hero-title" class="hero-headline">
-              <span class="headline-line">Backend, APIs</span>
-              <span class="headline-line serif italic"
-                >e sistemas web<span class="accent">.</span></span
+              <defs>
+                <radialGradient id="glaze" cx=".31" cy=".22" r=".79">
+                  <stop stop-color="#a3ffff" />
+                  <stop offset=".48" stop-color="#128dfc" />
+                  <stop offset="1" stop-color="#061046" />
+                </radialGradient>
+                <linearGradient id="porcelain" x1="0" y1="0" x2=".8" y2="1">
+                  <stop stop-color="#fffdf5" />
+                  <stop offset=".6" stop-color="#e2dff3" />
+                  <stop offset="1" stop-color="#9695b4" />
+                </linearGradient>
+              </defs>
+              <g
+                transform="rotate(-26)"
+                stroke-width="1.6"
+                stroke-linecap="round"
               >
-            </h1>
-            <p class="hero-desc">
-              Trabalho no desenvolvimento e na evolução de aplicações em
-              <strong>C#/.NET</strong>. Também desenvolvo interfaces com Angular
-              e React.
+                <path class="arc" d="M-16 0a16 4.1 0 0 1 32 0" />
+                <circle r="10.6" fill="#151519" />
+                <circle class="glaze" r="10.6" fill="url(#glaze)" />
+                <g
+                  stroke="url(#porcelain)"
+                  stroke-width="1.16"
+                  transform="rotate(53)"
+                >
+                  <circle r="10.6" />
+                  <g class="longitudes">
+                    <ellipse rx="8.9" ry="10.6" />
+                    <ellipse rx="6.4" ry="10.6" />
+                    <ellipse rx="3.35" ry="10.6" />
+                    <path d="M0 -10.6V10.6" stroke="#eeeafa" />
+                  </g>
+                </g>
+                <path
+                  d="M-15.8 0a15.8 4.1 0 0 0 31.6 0"
+                  stroke="#141419"
+                  stroke-width="3.9"
+                />
+                <path class="arc" d="M-16 0a16 4.1 0 0 0 32 0" />
+              </g></svg></b
+          ><b class="hint" aria-hidden="true">E se fosse 2003?</b
+          ><svg aria-hidden="true" viewBox="0 0 88 31" width="112" height="40">
+            <g class="now">
+              <rect width="88" height="31" rx="1" fill="#141419" />
+              <path
+                d="M9 24L16 7M16 24L23 7"
+                stroke="#b9bdff"
+                stroke-width="4"
+              />
+              <path d="M6 19L25 13" stroke="#ff6d41" stroke-width="2" />
+              <text
+                x="31"
+                y="12"
+                style="font: 8px Space; letter-spacing: 0.2px"
+                fill="#b9bdff"
+              >
+                VOLTAR PRA
+              </text>
+              <text x="30" y="25" style="font: bold 15px Space" fill="white">
+                Hoje
+              </text>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <div class="contacts">
+        <a href="https://io.alemartins.dev.br/blog">Escritos</a
+        ><a href="#contato">Contato</a>
+      </div>
+    </header>
+    <main id="inicio">
+      <aside id="projetos">
+        <a class="id" href="#perfil"
+          ><img
+            src="/assets/alexandre-martins.jpg"
+            width="460"
+            height="460"
+            alt=""
+            fetchpriority="high"
+          />
+          <div>
+            <h1>Alexandre Martins</h1>
+            Desenvolvedor C#/.NET
+          </div></a
+        >
+        <p>
+          Desenvolvo APIs em C# e ASP.NET Core e interfaces em Angular para
+          sistemas jurídicos.
+        </p>
+        <a href="#perfil" class="more">Perfil e experiência →</a>
+        <nav aria-label="Projetos">
+          <small>Projetos selecionados</small>
+          <!-- project-links -->
+        </nav>
+        <a href="#indice" class="making"
+          ><span aria-hidden="true">&lt;/&gt;</span> Como fiz este site</a
+        >
+        <div class="social">
+          <a href="https://github.com/gafanhotoalexandre">GitHub</a
+          ><a href="https://www.linkedin.com/in/alemartins-lima/">LinkedIn</a>
+        </div>
+      </aside>
+      <div id="stage" tabindex="-1">
+        <div id="conteudo" tabindex="-1"></div>
+        <div class="strip" aria-hidden="true">
+          <b>AM</b> <span id="track"></span><i></i>
+        </div>
+        <section id="duble" aria-labelledby="title-duble">
+          <div class="cover">
+            <small
+              ><!-- ordinal -->
+              &nbsp; · &nbsp; <span>API de testes</span></small
+            >
+            <h2 id="title-duble" tabindex="-1">dublê.</h2>
+            <p>
+              Como seu cliente HTTP reage a duas falhas seguidas? O dublê. gera
+              uma URL temporária pra testar esse tipo de situação.
             </p>
-            <div class="hero-actions">
-              <a class="button-primary" href="#projetos"
-                >Ver projetos
-                <span aria-hidden="true" style="font-size: 19px">↗</span></a
-              ><a class="button-text" href="#contato"
-                >Entrar em contato <span aria-hidden="true">↗</span></a
+            <div class="links">
+              <button hidden class="primary" data-jump="mode">
+                Testar sequência</button
+              ><a href="https://github.com/gafanhotoalexandre/duble">Código</a>
+            </div>
+            <small>ASP.NET Core · .NET 10 · TypeScript · Docker</small>
+          </div>
+          <div class="demo">
+            <div class="interactive" hidden>
+              <div class="bar">
+                <h3>Teste uma sequência HTTP</h3>
+                <button id="restart">Reiniciar ↺</button>
+              </div>
+              <div class="controls">
+                <label
+                  >Cenário<select id="mode">
+                    <option>Falha e recuperação</option>
+                    <option>Indisponibilidade temporária</option>
+                    <option>Resposta lenta</option>
+                  </select></label
+                >
+                <label
+                  ><span id="unit">Falhas</span
+                  ><select id="qty"></select
+                ></label>
+                <button class="primary" id="invoke">Simular POST →</button>
+              </div>
+              <div
+                class="timeline"
+                aria-label="Últimas seis tentativas"
+                role="group"
+              ></div>
+              <output id="report"></output
+              ><button id="cancelWait" hidden>Cancelar espera</button>
+            </div>
+            <details>
+              <summary>Como funciona na API real?</summary>
+              <p>
+                A simulação roda no navegador. No dublê., clientes que usam a
+                mesma URL compartilham a sequência. Se o navegador receber o
+                primeiro 503, uma chamada via curl já conta como a segunda
+                tentativa. Por padrão, cada sequência vale por dez minutos e
+                aceita até 50 chamadas. O estado fica em memória e se perde se o
+                serviço reiniciar. Se o cliente desistir de esperar, a chamada
+                já aceita ainda conta como tentativa.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="airlock" aria-labelledby="title-airlock">
+          <div class="cover">
+            <small
+              ><!-- ordinal -->
+              &nbsp; · &nbsp; <span>Windows x64</span></small
+            >
+            <h2 id="title-airlock" tabindex="-1">Airlock</h2>
+            <p>
+              Dois servidores aparecem como node.exe. Qual deles é o seu?
+              Confira a porta, o projeto e o processo antes de encerrar.
+            </p>
+            <div class="links">
+              <button hidden class="primary" data-jump="port">
+                Testar exemplo</button
+              ><a href="https://github.com/gafanhotoalexandre/airlock"
+                >Código</a
               >
             </div>
-            <p class="hero-location mono muted">
-              JUAZEIRO DO NORTE, CEARÁ · BRASIL
-            </p>
+            <small>C# 14 · .NET 10 · Avalonia 12</small>
           </div>
-          <figure class="portrait-composition">
-            <img
-              class="portrait-image"
-              src="/assets/alexandre-martins.png"
-              alt="Alexandre Martins, de óculos, ao ar livre"
-              width="460"
-              height="460"
-              fetchpriority="high"
-              decoding="async"
-            />
-            <span class="portrait-corner" aria-hidden="true"></span>
-            <figcaption class="portrait-caption">
-              <span class="serif italic">Esse sou eu.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section
-        id="sobre"
-        class="content-section section-rule"
-        aria-labelledby="about-title"
-      >
-        <div class="container-custom section-layout">
-          <div class="reveal">
-            <p class="section-kicker mono mb-5">01 / SOBRE</p>
-            <h2 id="about-title" class="section-title">
-              Um pouco<br /><span class="serif italic" style="font-weight: 400"
-                >sobre mim.</span
+          <div class="demo">
+            <div class="interactive" hidden>
+              <div class="bar">
+                <h3>Quem está na porta?</h3>
+                <button id="restore">Repor exemplos ↺</button>
+              </div>
+              <div class="inspector">
+                <div>
+                  <input
+                    type="search"
+                    id="port"
+                    aria-label="Buscar por porta, PID, processo ou projeto"
+                    placeholder="Porta, PID ou projeto"
+                    maxlength="60"
+                  />
+                  <div id="ports"></div>
+                </div>
+                <div id="evidence" aria-live="polite"></div>
+              </div>
+              <output id="notice"></output>
+            </div>
+            <details>
+              <summary>Por que verificar de novo?</summary>
+              <p>
+                Entre a seleção e a confirmação, outra instância pode assumir a
+                porta. No Windows, o Airlock verifica a identidade do processo,
+                o usuário, a sessão e as portas antes de agir. Se a evidência
+                mudar, cancela a operação.
+              </p>
+              <p class="requires-demo">
+                Na simulação, escolha um servidor Vite, clique em “Simular
+                encerramento” e troque o processo antes de confirmar. O novo
+                processo continua ativo.
+              </p>
+              <a
+                href="https://github.com/gafanhotoalexandre/airlock/blob/main/docs/seguranca.md"
+                >Critérios de encerramento no GitHub</a
               >
-            </h2>
-            <p class="section-intro">
-              Sou de Juazeiro do Norte, no Ceará. Gosto de entender como as
-              coisas funcionam e por que certas decisões foram tomadas.
-            </p>
+            </details>
           </div>
-          <div class="about-copy reveal">
+          <dialog aria-labelledby="question" aria-describedby="target">
+            <h3 id="question">Encerrar esta instância?</h3>
+            <p id="target" aria-live="polite"></p>
+            <p>
+              Apenas uma simulação. Para testar a proteção, substitua a
+              instância antes de confirmar.
+            </p>
+            <button id="replace">Simular troca de processo</button>
+            <div class="bar">
+              <button id="cancel" autofocus>Cancelar</button
+              ><button id="confirm" class="primary">Confirmar</button>
+            </div>
+          </dialog>
+        </section>
+        <section id="paralelo" aria-labelledby="title-paralelo">
+          <div class="cover">
+            <small
+              ><!-- ordinal -->
+              &nbsp; · &nbsp; <span>Ferramenta web</span></small
+            >
+            <h2 id="title-paralelo" tabindex="-1">Paralelo</h2>
+            <p>
+              Mudou o valor ou mudou o tipo? Compare dois JSONs no navegador e
+              exporte as diferenças em Markdown.
+            </p>
+            <div class="links">
+              <a href="https://paralelo.alemartins.dev.br/">Abrir projeto ↗</a
+              ><a href="https://github.com/gafanhotoalexandre/paralelo-app"
+                >Código</a
+              >
+            </div>
+            <small>React · TypeScript · CodeMirror</small>
+          </div>
+          <div class="demo">
+            <div class="interactive" hidden>
+              <div class="bar">
+                <h3>O que mudou na resposta da API?</h3>
+                <button id="next">Próxima diferença ↓</button>
+              </div>
+              <label class="filter"
+                ><input type="checkbox" id="structure" /> Mostrar só mudanças de
+                estrutura no exemplo</label
+              >
+              <div class="diff">
+                <div>
+                  <small>Antes</small>
+                  <pre id="before"></pre>
+                </div>
+                <div>
+                  <small>Depois</small>
+                  <pre id="after"></pre>
+                </div>
+              </div>
+              <output id="status" aria-live="polite"></output>
+              <details>
+                <summary>Relatório Markdown do exemplo</summary>
+                <p>
+                  O relatório inclui todas as diferenças, mesmo com o filtro
+                  ativo.
+                </p>
+                <pre id="markdown"></pre>
+                <button id="copyReport" hidden>Copiar relatório</button
+                ><span role="status" id="reportStatus"></span>
+              </details>
+            </div>
+            <details>
+              <summary>Por que só uma diferença estrutural?</summary>
+              <p>
+                O plano e o limite mudaram de valor, mas mantiveram seus tipos.
+                Já o campo <code>ativo</code> passou de um booleano para um
+                texto. No Paralelo, a comparação roda em um Web Worker no
+                navegador, sem enviar os documentos a um servidor.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="customershub" aria-labelledby="title-customershub">
+          <div class="cover">
+            <small
+              ><!-- ordinal -->
+              &nbsp; · &nbsp; <span>Teste técnico</span></small
+            >
+            <h2 id="title-customershub" tabindex="-1">Customers<wbr />Hub</h2>
+            <p>
+              Fiz esta API de clientes em .NET 8 como teste técnico. Com CQRS e
+              MediatR, o cadastro e a consulta seguem caminhos diferentes.
+            </p>
+            <div class="links">
+              <a href="https://github.com/gafanhotoalexandre/customers-hub"
+                >Ver código ↗</a
+              >
+            </div>
+            <small>EF Core · FluentValidation · SQLite</small>
+          </div>
+          <div class="demo">
+            <div class="interactive" hidden>
+              <div class="bar">
+                <h3>Cadastro e consulta</h3>
+                <button id="reset">Limpar dados</button>
+              </div>
+              <p>
+                Simulação local em memória. Use um nome fictício. A resposta
+                mostra só o ID e o nome.
+              </p>
+              <form>
+                <input
+                  aria-label="Nome fictício"
+                  placeholder="Nome do cliente"
+                  required
+                  pattern=".*\S.*"
+                  maxlength="36"
+                /><button>Cadastrar</button>
+              </form>
+              <div id="clients"></div>
+              <output id="result"></output>
+            </div>
+            <details>
+              <summary>Por que usar CQRS num cadastro?</summary>
+              <p>
+                Um desenvolvedor sênior preparou esse teste para avaliar minhas
+                decisões técnicas. Como o cadastro é simples, dá pra acompanhar
+                o caminho de cada operação.
+              </p>
+              <p>
+                O controller envia o comando de cadastro pelo MediatR. A API usa
+                FluentValidation e verifica se o CPF ou o e-mail já estão
+                cadastrados. Na leitura, há consultas distintas por ID e por
+                lista. Na listagem, uso <code>AsNoTracking()</code> do EF Core.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="recortes" aria-labelledby="title-recortes">
+          <div class="cover">
+            <small
+              ><!-- ordinal -->
+              &nbsp; · &nbsp; <span>Editor de fotos</span></small
+            >
+            <h2 id="title-recortes" tabindex="-1">recortes.</h2>
+            <p>
+              Experimente nove modelos de colagem com até 12 fotos. Ajuste o
+              enquadramento e baixe em PNG, JPEG ou PDF.
+            </p>
+            <div class="links">
+              <a href="https://recortes.alemartins.dev.br/">Abrir projeto ↗</a
+              ><a href="https://github.com/gafanhotoalexandre/recortes"
+                >Código</a
+              >
+            </div>
+            <small>React · TypeScript · Canvas 2D</small>
+          </div>
+          <div class="demo">
+            <div class="interactive" hidden>
+              <div class="bar">
+                <h3>Experimente um enquadramento</h3>
+                <button id="layout">Trocar modelo</button>
+              </div>
+              <div class="crop">
+                <div class="frame">
+                  <img
+                    src="/assets/alexandre-martins.jpg"
+                    width="460"
+                    height="460"
+                    alt="Prévia do recorte"
+                  />
+                </div>
+                <div></div>
+                <div></div>
+              </div>
+              <label
+                >Zoom
+                <input type="range" min="100" max="220" value="115" /><output
+                  id="scale"
+                  >115%</output
+                ></label
+              >
+              <div class="pan" role="group" aria-label="Posição da foto">
+                <button aria-label="Mover para a esquerda" data-x="-1">←</button
+                ><button aria-label="Mover para a direita" data-x="1">→</button
+                ><button aria-label="Mover para cima" data-y="-1">↑</button
+                ><button aria-label="Mover para baixo" data-y="1">↓</button
+                ><button id="center">Centralizar</button>
+              </div>
+              <output id="cropInfo"></output>
+            </div>
+            <details>
+              <summary>Como a prévia vira arquivo?</summary>
+              <p>
+                A demonstração usa dois recortes simplificados. No editor, o
+                mesmo código de desenho em Canvas 2D produz as miniaturas, a
+                prévia e a exportação. Durante a edição, o navegador usa cópias
+                menores das fotos. Assim dá pra experimentar outros
+                enquadramentos sem redesenhar os originais a cada ajuste.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="indice" aria-labelledby="title-indice">
+          <div class="workshop">
+            <a href="#duble" id="resume">← Voltar ao dublê.</a>
+            <h2 id="title-indice" tabindex="-1">Índice</h2>
+            <p>
+              Como seria meu portfólio se eu pudesse levar as ferramentas de
+              hoje pra 2003? Comecei pelas capas. A mesma forma que parece uma
+              pilha de folhas pode virar uma peça de metal polido.
+            </p>
+            <div class="proof-controls" hidden>
+              <button id="edition" type="button">
+                Ver o site com a cara de 2003
+              </button>
+              <div class="choose">
+                <label for="piece">Comparar capas</label
+                ><select id="piece"></select>
+              </div>
+              <div class="stage-proof">
+                <div class="print today"><small>Hoje</small></div>
+                <div class="print then"><small>2003</small></div>
+                <div class="divider" aria-hidden="true"></div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  id="mix"
+                  aria-label="Proporção da capa atual"
+                />
+              </div>
+              <div class="legend">
+                <span id="count"></span><span>Arraste para comparar</span>
+              </div>
+              <p id="geometry"></p>
+            </div>
+            <h3>O que muda por baixo?</h3>
+            <p>
+              Gerei as capas com SVG e usei CSS para mudar o acabamento. As duas
+              edições compartilham o HTML e o código das demonstrações.
+            </p>
+            <p class="requires-demo">
+              Os controles continuam sendo os mesmos nas duas edições. Dá pra
+              enviar duas chamadas no dublê., trocar de época pelo planeta da
+              marca e fazer a terceira. A sequência continua do ponto em que
+              parou.
+            </p>
+            <span class="requires-demo"
+              ><a href="#duble" class="trial">Experimentar no dublê.</a> ·
+            </span>
+            <a href="https://github.com/gafanhotoalexandre/alemartins.dev"
+              >Código do portfólio</a
+            >
+          </div>
+        </section>
+        <section id="perfil" aria-labelledby="title-perfil">
+          <div class="bio" id="sobre">
+            <a id="back" href="#duble">← Projetos</a>
+            <div class="portrait">
+              <img
+                src="/assets/alexandre-martins.jpg"
+                width="460"
+                height="460"
+                alt="Alexandre Martins"
+              />
+              <h2 id="title-perfil" tabindex="-1">Alexandre<br />Martins</h2>
+            </div>
+            <small>Juazeiro do Norte, Ceará</small>
+            <h3 id="experiencia" tabindex="-1">
+              Desenvolvedor Full Stack .NET
+            </h3>
+            <small>Software jurídico · Outubro de 2025 — atual</small>
+            <p>
+              Trabalho na manutenção e evolução de sistemas jurídicos.
+              Desenvolvo APIs em C# e ASP.NET Core e interfaces em Angular.
+            </p>
+            <p>
+              Também trabalho com integrações, processamento assíncrono e
+              mensageria. Otimizo consultas com EF Core, refatoro
+              funcionalidades existentes e participo de revisões de código e
+              discussões sobre arquitetura e manutenção de software.
+            </p>
+            <p>
+              Gosto de entender o motivo das escolhas técnicas. Me incomoda
+              quando uma alteração pequena exige passar por várias abstrações só
+              pra descobrir onde mexer.
+            </p>
+            <h3>Formação e interesses</h3>
             <p>
               Sou formado em Análise e Desenvolvimento de Sistemas e curso
-              pós-graduação em Engenharia de Software com Métodos Ágeis.
-              Trabalho com desenvolvimento de sistemas web, principalmente no
-              ecossistema .NET.
+              pós-graduação em Engenharia de Software com Métodos Ágeis. Fora da
+              programação, gosto de literatura, filosofia e teologia.
             </p>
-            <p>
-              Gosto de arquitetura e de discutir alternativas. Me incomoda
-              quando uma alteração pequena exige atravessar várias abstrações só
-              para descobrir onde mexer.
-            </p>
-            <aside class="personal-note" aria-label="Interesses pessoais">
-              <p class="note-label mono">FORA DA PROGRAMAÇÃO</p>
-              <p>
-                Gosto de literatura, filosofia e teologia. Também me interesso
-                por escrita criativa.
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="experiencia"
-        class="content-section experience-section"
-        aria-labelledby="experience-title"
-      >
-        <div class="container-custom section-layout">
-          <div class="reveal">
-            <p class="section-kicker mono mb-5">02 / EXPERIÊNCIA</p>
-            <h2 id="experience-title" class="section-title">
-              Experiência<span
-                class="serif italic"
-                style="font-weight: 400; color: #efb393"
-                >.</span
+            <details id="stack">
+              <summary>Tecnologias e ferramentas</summary>
+              <dl>
+                <dt>Backend</dt>
+                <dd>C#, .NET, ASP.NET Core, EF Core e APIs REST</dd>
+                <dt>Interfaces</dt>
+                <dd>Angular, React, TypeScript e CSS</dd>
+                <dt>Dados e ferramentas</dt>
+                <dd>SQL, PostgreSQL, Supabase, Git, Docker e Azure DevOps</dd>
+              </dl>
+            </details>
+            <h3 id="contato" tabindex="-1">Contato</h3>
+            <div class="profiles">
+              <a href="https://github.com/gafanhotoalexandre">GitHub</a>　<a
+                href="https://www.linkedin.com/in/alemartins-lima/"
+                >LinkedIn</a
               >
-            </h2>
-            <p class="section-intro">
-              Boa parte do meu trabalho envolve software que já existe: entender
-              as regras, acompanhar o comportamento atual e desenvolver o que
-              precisa mudar.
-            </p>
-          </div>
-          <div class="reveal">
-            <p class="experience-overline mono">
-              DESENVOLVIMENTO DE SISTEMAS WEB
-            </p>
-            <h3 class="experience-heading">
-              Evolução de sistemas para o setor jurídico.
-            </h3>
-            <p class="experience-description">
-              Trabalho em equipe no desenvolvimento e na evolução de sistemas
-              para o setor jurídico, com atuação em APIs, interfaces web,
-              integrações e persistência de dados.
-            </p>
-            <ul class="experience-list">
-              <li>
-                <span class="mono" aria-hidden="true">01</span
-                ><span
-                  ><strong>Funcionalidades de ponta a ponta.</strong>
-                  Desenvolvimento de consultas, cadastros e visualização de
-                  informações, conectando interfaces Angular a serviços em
-                  C#/.NET.</span
-                >
-              </li>
-              <li>
-                <span class="mono" aria-hidden="true">02</span
-                ><span
-                  ><strong>Integrações e processamento.</strong> Implementação e
-                  manutenção de integrações e tarefas em segundo plano, com
-                  atenção ao tratamento de falhas.</span
-                >
-              </li>
-              <li>
-                <span class="mono" aria-hidden="true">03</span
-                ><span
-                  ><strong>Dados e persistência.</strong> Consultas com EF Core,
-                  modelagem e evolução dos dados necessários às
-                  funcionalidades.</span
-                >
-              </li>
-              <li>
-                <span class="mono" aria-hidden="true">04</span
-                ><span
-                  ><strong>Manutenção e revisão.</strong> Investigação de
-                  comportamentos, refatorações localizadas e simplificação de
-                  implementações, com revisão técnica em equipe.</span
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="projetos"
-        class="content-section"
-        aria-labelledby="projects-title"
-      >
-        <div class="container-custom">
-          <div class="projects-heading reveal">
-            <div>
-              <p class="section-kicker mono mb-5">03 / PROJETOS PESSOAIS</p>
-              <h2 id="projects-title" class="section-title">
-                Algumas coisas<br /><span
-                  class="serif italic"
-                  style="font-weight: 400"
-                  >que desenvolvi.</span
-                >
-              </h2>
             </div>
             <p>
-              Uma API de clientes, um controle financeiro e um diário de
-              treinos. O código de cada um está disponível no GitHub.
+              <a id="emailLink" href="mailto:alexandrevmartinsdelima@gmail.com"
+                >alexandrevmartinsdelima@gmail.com</a
+              >
+              <button id="copyEmail" hidden>Copiar e-mail</button>
+              <span role="status" id="copyStatus"></span>
             </p>
           </div>
-          <div class="project-grid">
-            <article class="project-card project-big reveal">
-              <div
-                class="project-art"
-                role="img"
-                aria-label="Ilustração conceitual do projeto, com dados fictícios"
-                style="background: #234637; color: #f0ebdc"
-              >
-                <span class="art-disclaimer mono"
-                  >Ilustração · dados fictícios</span
-                ><span class="art-label mono">01 / BACKEND</span>
-                <div class="mock-window">
-                  <div
-                    style="padding: 14px 17px; border-bottom: 1px solid #567361"
-                    class="flex items-center justify-between"
-                  >
-                    <div class="mock-dots"><i></i><i></i><i></i></div>
-                    <span class="mono" style="font-size: 10px; color: #a5b8a8"
-                      >customers-hub / requests</span
-                    >
-                  </div>
-                  <div style="padding: 17px 21px">
-                    <div class="mono mb-3" style="font-size: 11px">
-                      <span style="color: #9dd9b6">GET</span> &nbsp;
-                      /api/Customer
-                    </div>
-                    <div
-                      style="
-                        border-bottom: 1px solid #496454;
-                        margin-bottom: 12px;
-                      "
-                    ></div>
-                    <div class="mock-code">
-                      <span class="code-soft">// 200 OK — application/json</span
-                      ><br /><span class="code-accent">[ {</span><br />&nbsp;
-                      <span class="code-mint">"id"</span>:
-                      <span class="code-accent">1</span>,<br />&nbsp;
-                      <span class="code-mint">"name"</span>:
-                      <span class="code-accent">"Ana Oliveira"</span
-                      >,<br />&nbsp;
-                      <span class="code-soft">// outros campos do cliente</span
-                      ><br /><span class="code-accent">} ]</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="project-title-row">
-                  <div>
-                    <p class="section-kicker mono mb-3" style="font-size: 10px">
-                      BACKEND / PROJETO PESSOAL
-                    </p>
-                    <h3 class="project-title">CustomersHub</h3>
-                  </div>
-                  <a
-                    class="card-arrow"
-                    href="https://github.com/gafanhotoalexandre/customers-hub"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Ver o código de CustomersHub no GitHub"
-                    >↗</a
-                  >
-                </div>
-                <p class="project-desc mt-3 mb-5">
-                  API para cadastro, consulta, atualização e exclusão de
-                  clientes em .NET 8. Utiliza CQRS com MediatR, validação com
-                  FluentValidation e persistência com EF Core e SQLite.
-                </p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-pill">C# / .NET</span
-                  ><span class="tech-pill">CQRS</span
-                  ><span class="tech-pill">EF Core</span
-                  ><span class="tech-pill">FluentValidation</span>
-                </div>
-                <p class="project-context">
-                  <strong>O que explorei:</strong> separação entre comandos e
-                  consultas, validação de entrada e organização das
-                  responsabilidades.
-                </p>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/gafanhotoalexandre/customers-hub"
-                    aria-label="Ver o código de CustomersHub no GitHub"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Ver código <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="project-card project-small reveal">
-              <div
-                class="project-art recortes-art"
-                role="img"
-                aria-label="Ilustração inspirada no modelo Arcos do recortes., com três paisagens estilizadas em molduras arqueadas"
-              >
-                <span class="art-disclaimer mono"
-                  >Ilustração · modelo Arcos</span
-                >
-                <span class="art-label mono">02 / APLICAÇÃO WEB</span>
-                <div class="recortes-window" aria-hidden="true">
-                  <div class="recortes-window-header">
-                    <span>recortes<span>.</span></span>
-                    <span class="mono">MODELO ARCOS</span>
-                  </div>
-                  <svg
-                    class="recortes-composition"
-                    viewBox="0 0 280 116"
-                    focusable="false"
-                  >
-                    <defs>
-                      <clipPath id="recortes-arches">
-                        <path
-                          d="M18 99V60a34 34 0 0 1 68 0v39zM106 99V46a34 34 0 0 1 68 0v53zM194 99V60a34 34 0 0 1 68 0v39z"
-                        />
-                      </clipPath>
-                    </defs>
-                    <rect width="280" height="116" fill="#eee4d1" />
-                    <g clip-path="url(#recortes-arches)">
-                      <path fill="#c8d3c2" d="M0 0h92v116H0z" />
-                      <path fill="#e8bb97" d="M92 0h92v116H92z" />
-                      <path fill="#d7bb92" d="M184 0h96v116h-96z" />
-                      <circle cx="57" cy="54" r="10" fill="#f4e3aa" />
-                      <circle cx="142" cy="40" r="13" fill="#f8dfad" />
-                      <circle cx="235" cy="55" r="11" fill="#f3dd9f" />
-                      <path
-                        fill="#6b886e"
-                        d="M0 79l27-19 18 11 17-7 30 21v31H0z"
-                      />
-                      <path fill="#395b4b" d="M0 99l38-21 24 8 30-11v41H0z" />
-                      <path
-                        fill="#bc7458"
-                        d="M92 78l27-18 23 12 17-19 25 28v35H92z"
-                      />
-                      <path
-                        fill="#8c5142"
-                        d="M92 102l33-21 22 10 37-17v42H92z"
-                      />
-                      <path
-                        fill="#929664"
-                        d="M184 91l29-27 19 13 16-10 32 11v38h-96z"
-                      />
-                      <path
-                        fill="#566a4b"
-                        d="M184 101l35-17 26 9 35-14v37h-96z"
-                      />
-                    </g>
-                  </svg>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="project-title-row">
-                  <div>
-                    <p class="section-kicker mono mb-3" style="font-size: 10px">
-                      FRONTEND / PROJETO PESSOAL
-                    </p>
-                    <h3 class="project-title">recortes.</h3>
-                  </div>
-                  <a
-                    class="card-arrow"
-                    href="https://recortes.alemartins.dev.br/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Abrir a aplicação recortes."
-                    >↗</a
-                  >
-                </div>
-                <p class="project-desc mt-3 mb-5">
-                  Editor de colagens de fotos no navegador. Você escolhe um
-                  modelo, ajusta o enquadramento e baixa o resultado em PNG,
-                  JPEG ou PDF. As fotos são processadas no próprio dispositivo.
-                </p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-pill">React</span>
-                  <span class="tech-pill">TypeScript</span>
-                  <span class="tech-pill">Canvas 2D</span>
-                </div>
-                <p class="project-context">
-                  <strong>Na implementação:</strong> o mesmo motor desenha
-                  prévias, miniaturas e arquivos exportados. Quando há suporte,
-                  a exportação roda em um Web Worker.
-                </p>
-                <div class="project-links">
-                  <a
-                    href="https://recortes.alemartins.dev.br/"
-                    aria-label="Abrir a aplicação recortes."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Aplicação <span aria-hidden="true">↗</span></a
-                  >
-                  <a
-                    href="https://github.com/gafanhotoalexandre/recortes"
-                    aria-label="Ver o código de recortes. no GitHub"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Ver código <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="project-card project-small reveal">
-              <div
-                class="project-art"
-                role="img"
-                aria-label="Ilustração conceitual do Paralelo: dois JSONs com uma mudança de tipo e uma propriedade adicionada, usando dados fictícios"
-                style="background: #bfd6ce; color: #194c3c"
-              >
-                <span class="art-disclaimer mono"
-                  >Ilustração · dados fictícios</span
-                >
-                <span class="art-label mono">03 / FERRAMENTA WEB</span>
-                <div class="diff-window" aria-hidden="true">
-                  <div class="diff-window-header">
-                    <span>paralelo</span><span class="mono">2 diferenças</span>
-                  </div>
-                  <div class="diff-panes mono">
-                    <div class="diff-pane">
-                      <div class="diff-pane-label">Original</div>
-                      <pre>{
-  "id": 42,
-<span class="diff-before">  "ativo": true</span>}
-</pre>
-                    </div>
-                    <div class="diff-pane">
-                      <div class="diff-pane-label">Atualizado</div>
-                      <pre>{
-  "id": 42,
-<span class="diff-after">  "ativo": "sim",</span><span class="diff-after">  "papel": "dev"</span>}
-</pre>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="project-title-row">
-                  <div>
-                    <p class="section-kicker mono mb-3" style="font-size: 10px">
-                      FRONTEND / PROJETO PESSOAL
-                    </p>
-                    <h3 class="project-title">Paralelo</h3>
-                  </div>
-                  <a
-                    class="card-arrow"
-                    href="https://paralelo.alemartins.dev.br/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Abrir a aplicação Paralelo"
-                    >↗</a
-                  >
-                </div>
-                <p class="project-desc mt-3 mb-5">
-                  Uma ferramenta para comparar JSONs, identificar diferenças
-                  estruturais e de conteúdo e navegar pelos trechos alterados. O
-                  processamento acontece inteiramente no navegador.
-                </p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-pill">React</span>
-                  <span class="tech-pill">TypeScript</span>
-                  <span class="tech-pill">CodeMirror</span>
-                </div>
-                <div class="project-links">
-                  <a
-                    href="https://paralelo.alemartins.dev.br/"
-                    aria-label="Abrir a aplicação Paralelo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Aplicação <span aria-hidden="true">↗</span></a
-                  >
-                  <a
-                    href="https://github.com/gafanhotoalexandre/paralelo-app"
-                    aria-label="Ver o código-fonte de Paralelo no GitHub"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Ver código<span aria-hidden="true">↗</span></a
-                  >
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section
-        id="stack"
-        class="content-section section-rule"
-        aria-labelledby="stack-title"
-      >
-        <div class="container-custom section-layout">
-          <div class="reveal">
-            <p class="section-kicker mono mb-5">04 / TECNOLOGIAS</p>
-            <h2 id="stack-title" class="section-title">
-              Com o que<br /><span class="serif italic" style="font-weight: 400"
-                >trabalho.</span
-              >
-            </h2>
-            <p class="section-intro">
-              C#/.NET é minha principal afinidade. Uso outras ferramentas
-              conforme as necessidades dos sistemas e dos projetos pessoais.
-            </p>
-          </div>
-          <div class="technology-list reveal">
-            <div class="technology-row">
-              <h3>Backend</h3>
-              <p>
-                <strong>C# / .NET · ASP.NET Core</strong><br />EF Core · APIs
-                REST
-              </p>
-            </div>
-            <div class="technology-row">
-              <h3>Interfaces</h3>
-              <p>Angular · React · TypeScript<br />Tailwind CSS</p>
-            </div>
-            <div class="technology-row">
-              <h3>Dados e<br />ferramentas</h3>
-              <p>
-                SQL · PostgreSQL · Supabase<br />Git · Docker · Azure DevOps
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section
-        id="contato"
-        class="contact-section"
-        aria-labelledby="contact-title"
-      >
-        <div class="container-custom relative z-10">
-          <p class="mono eyebrow mb-6">05 / CONTATO</p>
-          <h2 id="contact-title" class="contact-title">
-            Vamos<br /><span class="serif italic" style="font-weight: 400"
-              >conversar.</span
-            >
-          </h2>
-          <p class="contact-description">
-            Para conversar sobre trabalho, projetos ou alguma ideia, você pode
-            me escrever ou encontrar meus perfis por aqui.
-          </p>
-          <div class="contact-actions">
-            <a
-              id="emailLink"
-              class="contact-link"
-              href="mailto:alexandrevmartinsdelima@gmail.com"
-              >alexandrevmartinsdelima@gmail.com
-              <span aria-hidden="true">↗</span></a
-            ><a
-              class="contact-link"
-              href="https://www.linkedin.com/in/alemartins-lima/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn <span aria-hidden="true">↗</span></a
-            ><a
-              class="contact-link"
-              href="https://github.com/gafanhotoalexandre"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub <span aria-hidden="true">↗</span></a
-            ><button id="copyEmail" hidden class="contact-copy" type="button">
-              Copiar e-mail <span aria-hidden="true">⧉</span>
-            </button>
-          </div>
-          <p
-            id="copyStatus"
-            class="copy-status"
-            role="status"
-            aria-live="polite"
-          ></p>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <div class="container-custom footer-inner mono">
-        <span>© <span id="year">2026</span> Alexandre Martins.</span
-        ><span>JUAZEIRO DO NORTE · CEARÁ</span
-        ><a href="#inicio"
-          >Voltar ao início <span aria-hidden="true">↑</span></a
-        >
+        </section>
       </div>
+    </main>
+    <script>
+      // Mostra a capa certa enquanto o módulo carrega. Se falhar, libera o índice completo.
+      const initial =
+        document.getElementById(location.hash.slice(1))?.closest("section") ??
+        document.getElementById("duble");
+      initial.classList.add("initial");
+      document.body.classList.add("starting");
+      document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.remove("starting");
+        initial.classList.remove("initial");
+      });
+    </script>
+    <footer>
+      <span>Juazeiro do Norte · CE</span><b>Alexandre Martins</b
+      ><a href="#perfil">Perfil e experiência</a>
     </footer>
-
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

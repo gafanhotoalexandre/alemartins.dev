@@ -1,17 +1,33 @@
 import { defineConfig } from "@playwright/test";
-
+const baseURL = "http://127.0.0.1:4183";
 export default defineConfig({
   testDir: "./tests",
-  workers: 1,
-  reporter: [["list"], ["html", { open: "never" }]],
-  use: {
-    baseURL: "http://127.0.0.1:4173",
-    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
-    trace: "retain-on-failure",
-  },
+  testMatch: "**/*.spec.ts",
+  workers: 2,
+  reporter: "list",
+  use: { baseURL, reducedMotion: "reduce", trace: "retain-on-failure" },
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        browserName: "chromium",
+        channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+      },
+    },
+    {
+      name: "firefox",
+      testIgnore: "**/accessibility.spec.ts",
+      use: { browserName: "firefox" },
+    },
+    {
+      name: "webkit",
+      testIgnore: "**/accessibility.spec.ts",
+      use: { browserName: "webkit" },
+    },
+  ],
   webServer: {
-    command: "npm run preview -- --port 4173 --strictPort",
-    url: "http://127.0.0.1:4173",
+    command: "npm run preview",
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
   },
 });
